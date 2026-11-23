@@ -43,10 +43,10 @@ export function PullLogClient({ data }: { data: DashboardData }) {
 
   return (
     <div className="space-y-5" data-screen-label="Pull Log">
-      <section className="flex flex-col gap-3 rounded-md border border-border/80 bg-[#13161f] p-4.5 sm:flex-row sm:items-end sm:justify-between zzz-panel-shadow">
+      <section className="flex flex-col gap-3 rounded-sm border-2 border-border/80 bg-[#13161f] p-4.5 sm:flex-row sm:items-end sm:justify-between zzz-panel-shadow">
         <div>
           <div className="flex items-center gap-2 font-mono text-[10.5px] font-bold text-[var(--brand)] uppercase tracking-wider">
-            <span>{"// LOG_STREAM // PULL_HISTORY"}</span>
+            <span>[ LOG_STREAM // PULL_HISTORY ]</span>
           </div>
           <h1 className="font-heading text-2xl font-black uppercase tracking-tight text-foreground sm:text-3xl">
             Pull Log
@@ -66,7 +66,7 @@ export function PullLogClient({ data }: { data: DashboardData }) {
           <StatBlock label="5성 결과" value={`${fiveStars}개`} tone="gold" />
         </DesignCard>
         <DesignCard>
-          <StatBlock label="4성 결과" value={`${fourStars}개`} tone="default" />
+          <StatBlock label="4성 결과" value={`${fourStars}개`} tone="info" />
         </DesignCard>
       </section>
 
@@ -84,7 +84,7 @@ export function PullLogClient({ data }: { data: DashboardData }) {
           <select
             value={game}
             onChange={(event) => setGame(event.target.value)}
-            className="h-8.5 rounded-sm border border-input bg-[var(--surface-sunken)] px-3 font-mono text-xs text-foreground focus-visible:border-[var(--brand)] outline-none"
+            className="h-8.5 rounded-sm border-2 border-input bg-[var(--surface-sunken)] px-3 font-mono text-xs text-foreground focus-visible:border-[var(--brand)] outline-none"
           >
             <option value="all" className="bg-popover text-popover-foreground">모든 게임</option>
             {data.games.map((item) => (
@@ -96,7 +96,7 @@ export function PullLogClient({ data }: { data: DashboardData }) {
           <select
             value={rarity}
             onChange={(event) => setRarity(event.target.value)}
-            className="h-8.5 rounded-sm border border-input bg-[var(--surface-sunken)] px-3 font-mono text-xs text-foreground focus-visible:border-[var(--brand)] outline-none"
+            className="h-8.5 rounded-sm border-2 border-input bg-[var(--surface-sunken)] px-3 font-mono text-xs text-foreground focus-visible:border-[var(--brand)] outline-none"
           >
             <option value="all" className="bg-popover text-popover-foreground">모든 등급</option>
             <option value="5" className="bg-popover text-popover-foreground">5성</option>
@@ -190,23 +190,25 @@ function MobilePullCard({ pull, isDemo }: { pull: PullRecord; isDemo: boolean })
   const banner = pull.user_banners?.banners;
 
   return (
-    <div className="rounded-lg border bg-muted/25 p-3">
+    <div className="rounded-sm border-2 border-border bg-card/60 p-3.5 zzz-panel-shadow">
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
             <ToneBadge tone={pull.rarity >= 5 ? "gold" : pull.rarity >= 4 ? "info" : "default"}>
               {pull.rarity}성
             </ToneBadge>
-            <span className="text-sm font-medium">{pull.item_name ?? "결과 미입력"}</span>
+            <span className="truncate text-sm font-medium">{pull.item_name ?? "결과 미입력"}</span>
           </div>
-          <div className="mt-1 text-xs text-muted-foreground">
+          <div className="mt-1 font-mono text-xs text-muted-foreground">
             {banner?.name ?? "배너"} · {formatDate(pull.pulled_at)}
           </div>
         </div>
-        <span className="font-mono text-xs text-muted-foreground">{formatKrw(pull.cost)}</span>
+        <span className="shrink-0 font-mono text-xs font-bold tabular-nums text-foreground">
+          {formatKrw(pull.cost)}
+        </span>
       </div>
-      <div className="mt-3 flex gap-1">
-        <EditPullForm pull={pull} isDemo={isDemo} />
+      <div className="mt-3 flex items-center gap-1 border-t border-border/60 pt-2.5">
+        <EditPullForm pull={pull} isDemo={isDemo} align="left" />
         <form action={deletePull}>
           <input type="hidden" name="id" value={pull.id} />
           <Button type="submit" variant="ghost" size="sm" disabled={isDemo}>
@@ -219,7 +221,15 @@ function MobilePullCard({ pull, isDemo }: { pull: PullRecord; isDemo: boolean })
   );
 }
 
-function EditPullForm({ pull, isDemo }: { pull: PullRecord; isDemo: boolean }) {
+function EditPullForm({
+  pull,
+  isDemo,
+  align = "right",
+}: {
+  pull: PullRecord;
+  isDemo: boolean;
+  align?: "left" | "right";
+}) {
   return (
     <details className="relative">
       <summary className="list-none">
@@ -229,21 +239,29 @@ function EditPullForm({ pull, isDemo }: { pull: PullRecord; isDemo: boolean }) {
       </summary>
       <form
         action={updatePullResult}
-        className="absolute right-0 top-9 z-10 grid w-64 gap-2 rounded-lg border bg-card p-3 shadow-lg"
+        className={`absolute top-9 z-20 grid w-64 max-w-[calc(100vw-3rem)] gap-2.5 rounded-sm border-2 border-border bg-popover p-3 zzz-panel-shadow ${
+          align === "left" ? "left-0" : "right-0"
+        }`}
       >
         <input type="hidden" name="id" value={pull.id} />
         <select
           name="rarity"
           defaultValue={pull.rarity}
-          className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+          className="h-8.5 rounded-sm border-2 border-input bg-[var(--surface-sunken)] px-3 font-mono text-xs text-foreground outline-none focus-visible:border-[var(--brand)]"
         >
-          <option value="5">5성</option>
-          <option value="4">4성</option>
-          <option value="3">3성</option>
+          <option value="5" className="bg-popover text-popover-foreground">5성</option>
+          <option value="4" className="bg-popover text-popover-foreground">4성</option>
+          <option value="3" className="bg-popover text-popover-foreground">3성</option>
         </select>
-        <Input name="itemName" defaultValue={pull.item_name ?? ""} placeholder="결과 이름" />
-        <label className="flex items-center gap-2 text-sm">
-          <input name="isRateUp" type="checkbox" value="true" defaultChecked={pull.is_rate_up ?? false} />
+        <Input name="itemName" defaultValue={pull.item_name ?? ""} placeholder="결과 이름" className="font-mono text-xs" />
+        <label className="flex items-center gap-2 font-mono text-xs text-foreground">
+          <input
+            name="isRateUp"
+            type="checkbox"
+            value="true"
+            defaultChecked={pull.is_rate_up ?? false}
+            className="size-4 accent-[var(--brand)]"
+          />
           픽업 결과
         </label>
         <Button type="submit" size="sm">

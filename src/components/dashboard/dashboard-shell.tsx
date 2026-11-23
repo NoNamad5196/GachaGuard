@@ -69,7 +69,7 @@ export function DashboardShell({
 
   return (
     <div className="space-y-6" data-screen-label="Dashboard">
-      <section className="flex flex-col gap-3 rounded-md border border-border/80 bg-[#13161f] p-4.5 sm:flex-row sm:items-end sm:justify-between zzz-panel-shadow">
+      <section className="flex flex-col gap-3 rounded-sm border-2 border-border/80 bg-[#13161f] p-4.5 sm:flex-row sm:items-end sm:justify-between zzz-panel-shadow">
         <div>
           <div className="flex items-center gap-2 font-mono text-[11px] font-bold text-[var(--brand)] uppercase tracking-widest">
             <span>[ SYSTEM: MONITORING // LIVE ]</span>

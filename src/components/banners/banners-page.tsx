@@ -28,11 +28,11 @@ export function BannersPage({ data }: { data: DashboardData }) {
 
   return (
     <div className="space-y-5" data-screen-label="Banners">
-      <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <section className="flex flex-col gap-3 rounded-sm border-2 border-border/80 bg-[#13161f] p-4.5 sm:flex-row sm:items-end sm:justify-between zzz-panel-shadow">
         <div>
           <div className="mb-1 flex items-center gap-2 font-mono text-[10px] font-bold text-[var(--brand)] uppercase tracking-wider">
             <span className="inline-block size-1.5 rounded-full bg-[var(--brand)] shadow-[0_0_6px_var(--brand)]" />
-            <span>{"// PROXY_DATABASE // BANNERS_HUD"}</span>
+            <span>[ PROXY_DATABASE // BANNERS_HUD ]</span>
           </div>
           <h1 className="font-heading text-2xl font-black tracking-tight text-foreground uppercase sm:text-3xl">Banners</h1>
           <p className="mt-1 text-sm text-muted-foreground">

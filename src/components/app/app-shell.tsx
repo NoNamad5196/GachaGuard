@@ -187,7 +187,7 @@ export function AppShell({
               <span className="text-[var(--brand)] font-bold">{"//"}</span>
               <span className="text-muted-foreground">GACHAGUARD /</span>
               <span className="font-bold text-foreground uppercase">{crumb}</span>
-              <span className="ml-2 rounded-sm border border-border bg-muted/60 px-1.5 py-0.2 font-mono text-[9.5px] text-muted-foreground">
+              <span className="ml-2 rounded-sm border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-[9.5px] text-muted-foreground">
                 REC ● LIVE
               </span>
             </div>
@@ -221,7 +221,7 @@ export function AppShell({
         </div>
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t-2 border-border bg-[#0e1017]/98 backdrop-blur-md lg:hidden zzz-panel-shadow">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t-2 border-border bg-[#0e1017]/98 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden zzz-panel-shadow">
         {navItems.map((item) => (
           <Link
             key={item.id}

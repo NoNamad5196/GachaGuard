@@ -60,8 +60,12 @@ export function BannerDetailPage({
         </Button>
       </div>
 
-      <section className="flex flex-col gap-3 rounded-md border border-border/80 bg-[#13161f] p-4.5 sm:flex-row sm:items-end sm:justify-between zzz-panel-shadow">
+      <section className="flex flex-col gap-3 rounded-sm border-2 border-border/80 bg-[#13161f] p-4.5 sm:flex-row sm:items-end sm:justify-between zzz-panel-shadow">
         <div>
+          <div className="mb-2 flex items-center gap-2 font-mono text-[10px] font-bold text-[var(--brand)] uppercase tracking-wider">
+            <span className="inline-block size-1.5 rounded-full bg-[var(--brand)] shadow-[0_0_6px_var(--brand)]" />
+            <span>[ BANNER_TELEMETRY // PROBABILITY_MATRIX ]</span>
+          </div>
           <div className="mb-2 flex flex-wrap gap-2">
             <ToneBadge>{BANNER_TYPE_LABELS[banner.banner_type]}</ToneBadge>
             {!banner.is_public ? <ToneBadge tone="gold">내 배너</ToneBadge> : null}
@@ -211,7 +215,7 @@ function ProbabilityCurve({
 
   return (
     <div className="overflow-hidden rounded-sm border-2 border-border bg-card/60 p-3 zzz-panel-shadow">
-      <svg viewBox={`0 0 ${width} ${height}`} className="h-[260px] w-full" role="img" aria-label="배너 확률 곡선">
+      <svg viewBox={`0 0 ${width} ${height}`} className="h-auto aspect-[720/260] max-h-[260px] w-full" role="img" aria-label="배너 확률 곡선">
         <g stroke="#282e3f" strokeWidth="1">
           {[0.25, 0.5, 0.75, 1].map((line) => (
             <line

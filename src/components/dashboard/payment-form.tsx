@@ -185,7 +185,7 @@ export function PaymentForm({
               required
             />
           </div>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             {QUICK_AMOUNTS.map((quickAmount) => (
               <Button
                 key={quickAmount}
@@ -225,8 +225,13 @@ export function PaymentForm({
       </form>
 
       <AlertDialog open={isDialogOpen} onOpenChange={setDialogOpen}>
-        <AlertDialogContent>
+        <AlertDialogContent className="overflow-hidden border-[var(--warn)] zzz-panel-shadow-orange">
+          <div className="-mx-5 -mt-5 mb-1 h-1.5 w-[calc(100%+2.5rem)] border-b border-[var(--warn)]/60 hazard-stripes-caution" />
           <AlertDialogHeader>
+            <div className="mb-1 flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-widest text-[var(--warn)] uppercase">
+              <AlertTriangle className="size-3.5" />
+              <span>[ GUARDRAIL_ALERT // SESSION_THRESHOLD ]</span>
+            </div>
             <AlertDialogTitle>오늘 이미 {formatKrw(todaySpent)} 썼어요</AlertDialogTitle>
             <AlertDialogDescription>
               이 기록을 추가하면 오늘 합계는 {formatKrw(warning.totalAfter)}입니다.

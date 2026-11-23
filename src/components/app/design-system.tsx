@@ -69,7 +69,7 @@ export function StatBlock({
   label: string;
   value: string;
   delta?: string;
-  tone?: "default" | "safe" | "warn" | "danger" | "gold";
+  tone?: "default" | "safe" | "warn" | "danger" | "gold" | "info";
 }) {
   const toneClass = {
     default: "text-foreground",
@@ -77,6 +77,7 @@ export function StatBlock({
     warn: "text-[var(--warn)] drop-shadow-[0_0_8px_rgba(255,107,0,0.35)]",
     danger: "text-[var(--danger)] drop-shadow-[0_0_8px_rgba(255,46,76,0.4)]",
     gold: "text-[var(--gold)] drop-shadow-[0_0_8px_rgba(255,203,61,0.35)]",
+    info: "text-[var(--info)] drop-shadow-[0_0_8px_rgba(0,229,255,0.35)]",
   }[tone];
 
   return (
@@ -90,7 +91,7 @@ export function StatBlock({
       </div>
       {delta ? (
         <div className="mt-1 font-mono text-xs text-muted-foreground flex items-center gap-1.5">
-          <span className="inline-block size-1 bg-muted-foreground/60 rounded-full" />
+          <span className="inline-block size-1 shrink-0 bg-muted-foreground/60 rounded-full" />
           <span>{delta}</span>
         </div>
       ) : null}

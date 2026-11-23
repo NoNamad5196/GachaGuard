@@ -24,9 +24,9 @@ export function SettingsPage({
 }) {
   return (
     <div className="space-y-5" data-screen-label="Settings">
-      <section className="flex flex-col gap-2 rounded-md border border-border/80 bg-[#13161f] p-4.5 zzz-panel-shadow">
+      <section className="flex flex-col gap-2 rounded-sm border-2 border-border/80 bg-[#13161f] p-4.5 zzz-panel-shadow">
         <div className="flex items-center gap-2 font-mono text-[10.5px] font-bold text-[var(--brand)] uppercase tracking-wider">
-          <span>{"// SYSTEM_CONFIG // CONTROLS"}</span>
+          <span>[ SYSTEM_CONFIG // CONTROLS ]</span>
         </div>
         <h1 className="font-heading text-2xl font-black uppercase tracking-tight text-foreground sm:text-3xl">
           Settings

@@ -19,6 +19,23 @@ import type { PaymentRecord, UserGame } from "@/lib/domain/dashboard";
 
 const COLORS = ["#d9ff00", "#ff6b00", "#00e5ff", "#ffcb3d", "#ff2e4c", "#b347ff"];
 
+const TOOLTIP_STYLE = {
+  backgroundColor: "#13151b",
+  border: "2px solid #282e3f",
+  borderRadius: 2,
+  boxShadow: "3px 3px 0px #000000",
+  color: "#f5f7fa",
+  fontFamily: "monospace",
+  fontSize: "12px",
+};
+
+const LABEL_STYLE = {
+  color: "#8d98af",
+  fontFamily: "monospace",
+  fontSize: "11px",
+  marginBottom: "4px",
+};
+
 export function SpendCharts({
   payments,
   userGames,
@@ -53,7 +70,7 @@ export function SpendCharts({
 
   return (
     <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
-      <div className="h-[270px] rounded-sm border-2 border-border bg-card/60 p-4 zzz-panel-shadow">
+      <div className="flex min-h-[270px] flex-col rounded-sm border-2 border-border bg-card/60 p-4 zzz-panel-shadow">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="size-2 bg-[var(--brand)] shadow-[0_0_6px_var(--brand)]" />
@@ -66,43 +83,49 @@ export function SpendCharts({
           </span>
         </div>
         {byGame.length > 0 ? (
-          <ResponsiveContainer width="100%" height={210}>
-            <PieChart>
-              <Tooltip
-                formatter={(value) => formatKrw(Number(value))}
-                contentStyle={{
-                  backgroundColor: "#13151b",
-                  border: "2px solid #282e3f",
-                  borderRadius: 4,
-                  boxShadow: "3px 3px 0px #000000",
-                  color: "#f5f7fa",
-                  fontFamily: "monospace",
-                  fontSize: "12px",
-                }}
-                itemStyle={{ color: "#d9ff00", fontWeight: "bold" }}
-              />
-              <Pie
-                data={byGame}
-                dataKey="value"
-                nameKey="name"
-                innerRadius={52}
-                outerRadius={86}
-                paddingAngle={4}
-                stroke="#0b0c10"
-                strokeWidth={2}
-              >
-                {byGame.map((entry, index) => (
-                  <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
-                ))}
-              </Pie>
-            </PieChart>
-          </ResponsiveContainer>
+          <>
+            <ResponsiveContainer width="100%" height={185}>
+              <PieChart>
+                <Tooltip
+                  formatter={(value) => formatKrw(Number(value))}
+                  contentStyle={TOOLTIP_STYLE}
+                  labelStyle={LABEL_STYLE}
+                  itemStyle={{ color: "#d9ff00", fontWeight: "bold" }}
+                />
+                <Pie
+                  data={byGame}
+                  dataKey="value"
+                  nameKey="name"
+                  innerRadius={48}
+                  outerRadius={78}
+                  paddingAngle={4}
+                  stroke="#0b0c10"
+                  strokeWidth={2}
+                >
+                  {byGame.map((entry, index) => (
+                    <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
+                  ))}
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border/60 pt-2.5 font-mono text-[11px] text-muted-foreground">
+              {byGame.map((entry, index) => (
+                <div key={entry.name} className="flex min-w-0 items-center gap-1.5">
+                  <span
+                    className="size-2 shrink-0 rounded-xs"
+                    style={{ backgroundColor: COLORS[index % COLORS.length] }}
+                  />
+                  <span className="truncate text-foreground/90">{entry.name}</span>
+                </div>
+              ))}
+            </div>
+          </>
         ) : (
           <EmptyState>이번 달 결제 기록이 아직 없습니다.</EmptyState>
         )}
       </div>
 
-      <div className="h-[270px] rounded-sm border-2 border-border bg-card/60 p-4 zzz-panel-shadow">
+      <div className="flex min-h-[270px] flex-col rounded-sm border-2 border-border bg-card/60 p-4 zzz-panel-shadow">
         <div className="mb-3 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="size-2 bg-[var(--info)] shadow-[0_0_6px_var(--info)]" />
@@ -120,6 +143,7 @@ export function SpendCharts({
               <CartesianGrid strokeDasharray="3 3" stroke="#1f2433" vertical={false} />
               <XAxis
                 dataKey="date"
+                minTickGap={8}
                 tickLine={false}
                 axisLine={{ stroke: "#282e3f" }}
                 tick={{ fill: "#8d98af", fontSize: 11, fontFamily: "monospace" }}
@@ -127,21 +151,15 @@ export function SpendCharts({
               <YAxis
                 tickLine={false}
                 axisLine={{ stroke: "#282e3f" }}
-                width={70}
+                width={46}
                 tick={{ fill: "#8d98af", fontSize: 11, fontFamily: "monospace" }}
                 tickFormatter={(value) => `${Math.round(Number(value) / 10000)}만`}
               />
               <Tooltip
+                cursor={{ fill: "rgba(217, 255, 0, 0.08)" }}
                 formatter={(value) => formatKrw(Number(value))}
-                contentStyle={{
-                  backgroundColor: "#13151b",
-                  border: "2px solid #282e3f",
-                  borderRadius: 4,
-                  boxShadow: "3px 3px 0px #000000",
-                  color: "#f5f7fa",
-                  fontFamily: "monospace",
-                  fontSize: "12px",
-                }}
+                contentStyle={TOOLTIP_STYLE}
+                labelStyle={LABEL_STYLE}
                 itemStyle={{ color: "#d9ff00", fontWeight: "bold" }}
               />
               <Bar dataKey="amount" radius={[2, 2, 0, 0]} fill="#d9ff00" />
